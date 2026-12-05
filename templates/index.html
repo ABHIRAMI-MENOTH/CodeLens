@@ -1,1 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <title>CodeLens — Understand your code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">⌘</span><span>codelens<span class="brand-dot">.</span></span></a>
+    <div class="top-note"><span class="status-dot"></span> AI code interpreter</div>
+  </header>
 
+  <main class="layout">
+    <section class="intro">
+      <div class="eyebrow"><span class="spark">✳</span> YOUR PERSONAL CODE EXPLAINER</div>
+      <h1>Code that makes<br> <span class="gradient-text">sense.</span></h1>
+      <p class="subtitle">Paste in a piece of code. Get a clear, human-friendly breakdown of what it does, how it works, and what to watch out for.</p>
+      <div class="feature-row">
+        <div><span class="feature-icon">◎</span><span>Plain-language explanations</span></div>
+        <div><span class="feature-icon">⌁</span><span>Errors &amp; risk checks</span></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel editor-panel">
+        <div class="panel-heading">
+          <div><span class="step">01</span><span class="panel-title">Your code</span></div>
+          <span class="hint">PASTE OR TYPE BELOW</span>
+        </div>
+        <div class="toolbar">
+          <label for="language">Language</label>
+          <select id="language">
+            <option>Auto-detect</option><option>Python</option><option>JavaScript</option>
+            <option>TypeScript</option><option>Java</option><option>C</option><option>C++</option>
+            <option>C#</option><option>PHP</option><option>Ruby</option><option>Go</option>
+            <option>Rust</option><option>SQL</option><option>HTML</option><option>CSS</option>
+            <option>Other</option>
+          </select>
+          <button class="text-button" id="clearBtn" type="button">Clear code <span>↗</span></button>
+        </div>
+        <div class="code-wrap">
+          <div class="line-gutter" id="lineGutter">1</div>
+          <textarea id="codeInput" spellcheck="false" autocapitalize="off" autocomplete="off"
+            placeholder="// Paste your code here...&#10;&#10;def greet(name):&#10;    return f&quot;Hello, {name}!&quot;&#10;&#10;print(greet(&quot;world&quot;))"
+            aria-label="Code input"></textarea>
+        </div>
+        <div class="editor-footer">
+          <span id="charCount">0 / {{ "{:,}".format(max_chars) }} characters</span>
+          <span class="privacy-note">Your code is sent securely for analysis.</span>
+        </div>
+        <div class="error-message" id="inputError" role="alert" aria-live="polite"></div>
+        <button class="explain-button" id="explainBtn" type="button">
+          <span class="button-label">✦ &nbsp; Explain my code</span><span class="button-arrow">→</span>
+        </button>
+      </div>
+
+      <div class="panel result-panel" id="resultPanel">
+        <div class="panel-heading">
+          <div><span class="step">02</span><span class="panel-title">The breakdown</span></div>
+          <span class="result-tag" id="resultTag">WAITING FOR CODE</span>
+        </div>
+        <div class="result-content" id="resultContent">
+          <div class="empty-state">
+            <div class="empty-illustration"><span>{ }</span><i>✳</i></div>
+            <h2>Your explanation<br>will appear here.</h2>
+            <p>Once you submit your code, you'll get its purpose, a step-by-step walkthrough, and potential issues to look out for.</p>
+            <div class="empty-chips"><span>01 &nbsp; Purpose</span><span>02 &nbsp; Main steps</span><span>03 &nbsp; Risks</span></div>
+          </div>
+        </div>
+        <div class="result-footer" id="resultFooter"><span>✧ &nbsp; AI-generated analysis</span><button id="copyBtn" type="button" disabled>Copy explanation ↗</button></div>
+      </div>
+    </section>
+    <footer class="page-footer"><span>CODELENS <span class="footer-sep">/</span> BUILT FOR CURIOUS MINDS</span><span>Understand more. Debug smarter.</span></footer>
+  </main>
+  <script>window.MAX_CODE_CHARS = {{ max_chars }};</script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
